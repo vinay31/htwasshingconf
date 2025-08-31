@@ -1,0 +1,100 @@
+<mvc:View controllerName="com.ht.rf.hu.mobile.handlingunit.controller.MainPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}"> 
+	<VBox id="_IDGenVBox1" class="sapUiSmallMargin">
+		<f:Form id="FormChange354wide"
+			editable="false">
+			<f:title>
+				<core:Title id="_IDGenTitle" text="Enter Handling Unit (HU)" />
+			</f:title>
+			<f:layout>
+				<f:ResponsiveGridLayout id="_IDGenResponsiveGridLayout"
+					labelSpanXL="4"
+					labelSpanL="3"
+					labelSpanM="4"
+					labelSpanS="12"
+					adjustLabelSpan="false"
+					emptySpanXL="0"
+					emptySpanL="4"
+					emptySpanM="0"
+					emptySpanS="0"
+					columnsXL="2"
+					columnsL="1"
+					columnsM="1"
+					singleContainerFullSize="false" />
+			</f:layout>
+			<f:formContainers>
+				<f:FormContainer id="_IDGenFormContainer">
+					<f:formElements>
+						<f:FormElement id="_IDGenFormElement" label="Enter HU">
+							<f:fields>
+								<Input value="{oItemData>/HandlingUnitExternalID}" change="onChangeHU" id="HU_ID"/> 
+								<Input value="1050" editable="{oVM>/isEditable}" id="WH_ID"/> 
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement id="_IDGenFormElement1" visible="{oVM>/isVisible}" label="Material">
+							<f:fields>
+								<Input id="_IDGenInput" editable="{oVM>/isEditable}" value="{oItemData>/Material}" />
+								<Input id="_IDGenInputMatDesc" editable="{oVM>/isEditable}" value="{oItemData>/MaterialDescription}" />
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement id="_IDGenFormElement2" visible="{oVM>/isVisible}" label="Batch">
+							<f:fields>
+								<Input id="_IDGenInput2" editable="{oVM>/isEditable}" value="{oItemData>/Batch}">
+									<!-- <layoutData>
+										<l:GridData id="_IDGenGridData1" span="XL1 L2 M2 S4" />
+									</layoutData> -->
+								</Input>
+								
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement id="_IDGenFormElement3" visible="{oVM>/isVisible}" label="Quantity">
+							<f:fields>
+								<Input id="_IDGenInputQty" value="{oItemData>/HandlingUnitQuantity}" editable="{oVM>/isEditable}" description="{oItemData>/HandlingUnitAltUnitOfMeasure}" type="Number">
+								<!-- <layoutData>
+										<l:GridData id="_IDGenGridData2" span="XL1 L2 M2 S4" />
+									</layoutData> -->
+								</Input>
+								<!-- <Input id="_IDGenInput3" editable="{oVM>/isEditable}" value="{HandlingUnitAltUnitOfMeasure}" /> -->
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement id="_IDGenSSB" visible="{oVM>/isVisible}" label="Source Storage Bin">
+							<f:fields>
+								<Input id="_IDGenSSBType" value="{oStockData>/StorageBin}" editable="{oVM>/isEditable}" description="{oStockData>/StorageType}" />
+								<!-- <Input id="_IDGenInput3" editable="{oVM>/isEditable}" value="{HandlingUnitAltUnitOfMeasure}" /> -->
+							</f:fields>
+						</f:FormElement>
+
+						<f:FormElement id="_IDGenDSB" visible="{oVM>/isVisible}" label="Destination Storage Bin">
+							<f:fields>
+								<Input id="_IDGenDSBType" value="{oHUStorage>/EWMStorageBin}" change="onChangeDestSBin" description="{oHUStorage>/EWMStorageType}" />
+								<!-- <Input id="_IDGenInput3" editable="{oVM>/isEditable}" value="{HandlingUnitAltUnitOfMeasure}" /> -->
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+			</f:formContainers>
+		</f:Form>
+        <HBox id="_IDGenHBox1"> 
+        <Button id="_IDGenButton" visible="{oVM>/isVisible}" press="onPressSave" text="Save Confirm"/>
+		<!-- <Button id="_IDGenButton" visible="{oVM>/isVisible}" press="confirmWarehouseTaskFn2" text="Confirm"/> -->
+		<Button id="_IDClear" visible="{oVM>/isVisible}" press="onPressClear" text="Clear"/>
+        <Button id="_IDBackBtn" visible="{oVM>/isVisible}" press="onPressClear" text="Back"/>
+        </HBox>
+
+		<VBox id="_IDMsgBox">
+			<MessageStrip id="_IDMsgStrip" 
+				text="{oVM>/oMsgText}"
+				type="Information"
+				showIcon="true"
+				class="sapUiMediumMarginBottom">
+			</MessageStrip>
+		</VBox>
+	</VBox>
+
+    </Page>
+</mvc:View>

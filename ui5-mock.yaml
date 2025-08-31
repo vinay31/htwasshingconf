@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: com.ht.rf.hu.mobile.handlingunit
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - path: /here
+            url: http://localhost
+          - url: https://my416083-api.s4hana.cloud.sap/
+            client: '100'
+            authenticationType: SAMLAssertion
+            path: /sap
+          - url: https://my416083-api.s4hana.cloud.sap/
+            client: '100'
+            authenticationType: SAMLAssertion
+            path: /sap/opu/odata4/sap/api_warehouse_order_task_2/srvd_a2x/sap/warehouseorder/0001/
+          - url: https://my416083-api.s4hana.cloud.sap/
+            client: '100'
+            authenticationType: SAMLAssertion
+            path: /sap/opu/odata4/sap/api_warehouse_2/srvd_a2x/sap/warehouse/0001/
+          - url: https://my416083-api.s4hana.cloud.sap/
+            client: '100'
+            authenticationType: SAMLAssertion
+            path: /sap/opu/odata/sap/API_PRODUCT_SRV/
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+          path: test/flpSandbox.html
+          intent:
+            object: comhtrfhumobilehandlingunit
+            action: display
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /here/goes/your/serviceurl
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/api_handlingunit/srvd_a2x/sap/handlingunit/0001
+            metadataPath: ./webapp/localService/handlingunit/metadata.xml
+            mockdataPath: ./webapp/localService/handlingunit/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/api_warehouse_order_task_2/srvd_a2x/sap/warehouseorder/0001
+            metadataPath: ./webapp/localService/warehouseorder/metadata.xml
+            mockdataPath: ./webapp/localService/warehouseorder/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/api_warehouse_2/srvd_a2x/sap/warehouse/0001
+            metadataPath: ./webapp/localService/warehouse/metadata.xml
+            mockdataPath: ./webapp/localService/warehouse/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/api_whse_storage_bin_2/srvd_a2x/sap/warehousestoragebin/0001
+            metadataPath: ./webapp/localService/warehouse/metadata.xml
+            mockdataPath: ./webapp/localService/warehouseBin/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/API_PRODUCT_SRV
+            metadataPath: ./webapp/localService/API_PRODUCT_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/API_PRODUCT_SRV/data
+            generateMockData: true
+        annotations:
+          - localPath: ./webapp/localService/API_PRODUCT_SRV/API_PRODUCT_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_PRODUCT_ANNO_MDL',Version='0001')/$value/
